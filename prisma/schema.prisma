@@ -1,0 +1,174 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+}
+
+model Client {
+  id           String    @id @default(uuid())
+  type         String    @default("BRAND") // ARTIST, BRAND
+  name         String
+  displayName  String?   // Visible name
+  slug         String    @unique
+  shortBio     String?
+  location     String?
+  websiteUrl   String?
+  instagramUrl String?
+  youtubeUrl   String?
+  
+  logoMediaId  String?
+  logo         Media?    @relation("ClientLogo", fields: [logoMediaId], references: [id])
+
+  coverMediaId String?
+  cover        Media?    @relation("ClientCover", fields: [coverMediaId], references: [id])
+
+  featured     Boolean   @default(false)
+  priority     Int       @default(0)
+  
+  projects     Project[]
+  
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @default(now()) @updatedAt
+
+  @@index([type, featured])
+  @@index([priority])
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  type        String // VIDEO, PHOTO, MIXED
+  excerpt     String?
+  description String? // Markdown
+  city        String?
+  venue       String?
+  country     String?
+  eventName   String?
+  date        DateTime?
+  year        Int
+  roles       String // JSON string or list of roles
+  featured    Boolean  @default(false)
+  
+  clientId    String?
+  client      Client?  @relation(fields: [clientId], references: [id])
+  
+  coverMediaId String?
+  cover        Media?   @relation("ProjectCover", fields: [coverMediaId], references: [id])
+  
+  tags        Tag[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model VideoSet {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  youtubeUrl  String
+  youtubeId   String
+  artistName  String?
+  eventName   String?
+  venue       String?
+  city        String?
+  date        DateTime?
+  durationSec Int?
+  featured    Boolean  @default(false)
+  
+  tags        Tag[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Still {
+  id           String   @id @default(uuid())
+  title        String?
+  slug         String   @unique
+  mediaId      String
+  media        Media    @relation("StillMedia", fields: [mediaId], references: [id])
+  instagramUrl String?
+  shotAt       DateTime?
+  city         String?
+  venue        String?
+  eventName    String?
+  featured     Boolean  @default(false)
+  
+  tags         Tag[]
+  
+  createdAt    DateTime @default(now())
+}
+
+model Media {
+  id            String   @id @default(uuid())
+  type          String   // IMAGE, VIDEO, FILE
+  url           String
+  width         Int?
+  height        Int?
+  sizeBytes     Int?
+  mimeType      String?
+  altText       String?
+  credit        String?
+  dominantColor String?
+  blurDataUrl   String?
+  
+  createdAt     DateTime @default(now())
+
+  // Relations
+  clientLogos   Client[]  @relation("ClientLogo")
+  clientCovers  Client[]  @relation("ClientCover")
+  covers        Project[] @relation("ProjectCover")
+  stills        Still[]   @relation("StillMedia")
+}
+
+model Tag {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  category  String   @default("GENERIC") // PROJECT, VIDEOSET, STILL, GENERIC
+  
+  projects  Project[]
+  videoSets VideoSet[]
+  stills    Still[]
+}
+
+model PressAsset {
+  id          String   @id @default(uuid())
+  title       String
+  type        String   // PDF, ZIP, LINK
+  url         String
+  description String?
+  createdAt   DateTime @default(now())
+}
+
+model Lead {
+  id          String   @id @default(uuid())
+  name        String
+  email       String
+  phone       String?
+  company     String?
+  role        String?
+  eventType   String? // Wedding, Festival, Corporate, etc.
+  date        String? 
+  city        String?
+  budgetRange String?
+  message     String
+  sourcePage  String?
+  status      String   @default("NEW") // NEW, REPLIED, BOOKED, ARCHIVED
+  createdAt   DateTime @default(now())
+}

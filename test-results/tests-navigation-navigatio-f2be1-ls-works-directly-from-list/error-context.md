@@ -1,0 +1,117 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - link "WEDONTSTOP" [ref=e5] [cursor=pointer]:
+          - /url: /
+        - navigation [ref=e6]:
+          - link "Work" [ref=e7] [cursor=pointer]:
+            - /url: /work
+          - link "Videosets" [ref=e8] [cursor=pointer]:
+            - /url: /videosets
+          - link "Stills" [ref=e9] [cursor=pointer]:
+            - /url: /stills
+          - link "Clients" [ref=e10] [cursor=pointer]:
+            - /url: /clients
+          - link "About" [ref=e11] [cursor=pointer]:
+            - /url: /about
+          - link "Book Now" [ref=e12] [cursor=pointer]:
+            - /url: /contact
+    - main [ref=e13]:
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - img "Jamie Jones" [ref=e16]
+          - link "Back to Clients" [ref=e20] [cursor=pointer]:
+            - /url: /clients
+            - img [ref=e21]
+            - text: Back to Clients
+          - generic [ref=e24]:
+            - img "Logo" [ref=e26]
+            - generic [ref=e27]:
+              - generic [ref=e28]:
+                - generic [ref=e29]: ARTIST
+                - generic [ref=e30]:
+                  - img [ref=e31]
+                  - text: Ibiza / London
+              - heading "Jamie Jones" [level=1] [ref=e34]
+              - link [ref=e36] [cursor=pointer]:
+                - /url: https://instagram.com/jamiejonesmusic
+                - img [ref=e37]
+        - generic [ref=e40]:
+          - generic [ref=e41]:
+            - generic [ref=e42]:
+              - heading "About" [level=3] [ref=e43]
+              - paragraph [ref=e44]: Renowned DJ and producer, head of Hot Creations and founder of the Paradise event series.
+            - generic [ref=e45]:
+              - heading "Work with Jamie Jones?" [level=4] [ref=e46]
+              - paragraph [ref=e47]: Contact us to discuss projects related to this styling or event.
+              - button "Contact Us" [ref=e48] [cursor=pointer]
+          - generic [ref=e49]:
+            - heading "Selected Projects (1)" [level=2] [ref=e50]:
+              - text: Selected Projects
+              - generic [ref=e51]: (1)
+            - link "Paradise at Amnesia Paradise at Amnesia VIDEO • 2023" [ref=e53] [cursor=pointer]:
+              - /url: /work/paradise-amnesia-2023
+              - img "Paradise at Amnesia" [ref=e55]
+              - heading "Paradise at Amnesia" [level=3] [ref=e57]
+              - paragraph [ref=e58]: VIDEO • 2023
+    - contentinfo [ref=e59]:
+      - generic [ref=e60]:
+        - generic [ref=e61]:
+          - link "WEDONTSTOP" [ref=e62] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=e63]:
+            - text: Capturing the raw energy of electronic music culture globally.
+            - text: From the warehouse to the mainstage.
+        - generic [ref=e64]:
+          - heading "Explore" [level=4] [ref=e65]
+          - list [ref=e66]:
+            - listitem [ref=e67]:
+              - link "Work" [ref=e68] [cursor=pointer]:
+                - /url: /work
+            - listitem [ref=e69]:
+              - link "Videosets" [ref=e70] [cursor=pointer]:
+                - /url: /videosets
+            - listitem [ref=e71]:
+              - link "Stills" [ref=e72] [cursor=pointer]:
+                - /url: /stills
+            - listitem [ref=e73]:
+              - link "About" [ref=e74] [cursor=pointer]:
+                - /url: /about
+        - generic [ref=e75]:
+          - heading "Connect" [level=4] [ref=e76]
+          - list [ref=e77]:
+            - listitem [ref=e78]:
+              - link "Book a Shoot" [ref=e79] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e80]:
+              - link "Instagram" [ref=e81] [cursor=pointer]:
+                - /url: https://instagram.com
+            - listitem [ref=e82]:
+              - link "Email" [ref=e83] [cursor=pointer]:
+                - /url: mailto:hello@wedontstop.media
+      - generic [ref=e84]:
+        - paragraph [ref=e85]: © 2025 WEDONTSTOP Media. All rights reserved.
+        - generic [ref=e86]:
+          - link "Privacy Policy" [ref=e87] [cursor=pointer]:
+            - /url: /privacy
+          - link "Terms of Service" [ref=e88] [cursor=pointer]:
+            - /url: /terms
+  - generic [ref=e93] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e94]:
+      - img [ref=e95]
+    - generic [ref=e98]:
+      - button "Open issues overlay" [ref=e99]:
+        - generic [ref=e100]:
+          - generic [ref=e101]: "5"
+          - generic [ref=e102]: "6"
+        - generic [ref=e103]:
+          - text: Issue
+          - generic [ref=e104]: s
+      - button "Collapse issues badge" [ref=e105]:
+        - img [ref=e106]
+  - alert [ref=e108]: Jamie Jones | WEDONTSTOP Media
+```
