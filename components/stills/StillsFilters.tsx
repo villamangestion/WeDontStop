@@ -21,11 +21,10 @@ interface StillsFiltersProps {
         venues: string[];
         tags: { id: string; name: string; slug: string }[];
     };
-    onViewChange: (view: "masonry" | "grid") => void;
     currentView: "masonry" | "grid";
 }
 
-export function StillsFilters({ options, onViewChange, currentView }: StillsFiltersProps) {
+export function StillsFilters({ options, currentView }: StillsFiltersProps) {
     const router = useRouter();
     const searchParams = useSearchParams();
     const [searchTerm, setSearchTerm] = useState(searchParams.get("q") || "");
@@ -109,13 +108,13 @@ export function StillsFilters({ options, onViewChange, currentView }: StillsFilt
                         {/* View Toggles */}
                         <div className="flex items-center bg-white/5 rounded-full p-1 border border-white/10 ml-auto md:ml-0">
                             <button
-                                onClick={() => onViewChange("masonry")}
+                                onClick={() => updateFilter("view", "masonry")}
                                 className={cn("p-2 rounded-full transition-colors", currentView === "masonry" ? "bg-white/10 text-white" : "text-gray-500 hover:text-white")}
                             >
                                 <LayoutTemplate size={16} />
                             </button>
                             <button
-                                onClick={() => onViewChange("grid")}
+                                onClick={() => updateFilter("view", "grid")}
                                 className={cn("p-2 rounded-full transition-colors", currentView === "grid" ? "bg-white/10 text-white" : "text-gray-500 hover:text-white")}
                             >
                                 <Grid size={16} />

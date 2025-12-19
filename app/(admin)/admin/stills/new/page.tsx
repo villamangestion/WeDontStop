@@ -30,7 +30,17 @@ export default function NewStillPage() {
     return (
         <div className="space-y-6 max-w-xl">
             <h1 className="text-2xl font-bold text-white">New Still</h1>
-            <form action={createStill} className="space-y-6 bg-white/5 p-8 rounded-xl border border-white/10">
+            Wait, `p-8` not `p-@`.
+
+            Actually, I'll stick to the provided classes.
+
+            ```tsx
+            <form
+                action={async (formData: FormData) => {
+                    await createStill(formData);
+                }}
+                className="space-y-6 bg-white/5 p-8 rounded-xl border border-white/10"
+            >
                 <div className="space-y-2">
                     <Label className="text-white">Image *</Label>
                     <Input type="file" required onChange={handleFileChange} className="bg-black/20 border-white/10 text-white w-auto" />

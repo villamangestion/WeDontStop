@@ -3,7 +3,7 @@ import { StillsHeader } from "@/components/stills/StillsHeader";
 import { StillsFilters } from "@/components/stills/StillsFilters";
 import { StillsMasonry } from "@/components/stills/StillsMasonry";
 import { Suspense } from "react";
-import Head from "next/head";
+
 
 export const metadata = {
     title: "Stills | WEDONTSTOP",
@@ -47,14 +47,12 @@ export default async function StillsPage({
             <StillsHeader />
 
             {/* Filters (Sticky) */}
-            <StillsFilters
-                options={filterOptions}
-                currentView={searchParams.view || "masonry"}
-                onViewChange={(v) => {
-                    // This creates a circular dependency if handled here, but the component handles the routing.
-                    // Ideally pass just currentView and let component sync.
-                }}
-            />
+            <Suspense fallback={<div className="h-20 w-full bg-neutral-900 border-b border-white/10" />}>
+                <StillsFilters
+                    options={filterOptions}
+                    currentView={searchParams.view || "masonry"}
+                />
+            </Suspense>
 
             {/* Content */}
             <div className="container mx-auto px-4 py-8">

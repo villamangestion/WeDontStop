@@ -13,7 +13,13 @@ import { uploadFile } from "@/lib/actions/upload";
 
 export function ProjectForm({ project, clients }: { project?: Project, clients: Client[] }) {
     // Bind ID if updating
-    const action = project ? updateProject.bind(null, project.id) : createProject;
+    async function handleSubmit(formData: FormData) {
+        if (project) {
+            await updateProject(project.id, formData);
+        } else {
+            await createProject(formData);
+        }
+    }
 
     // File Upload State
     const [coverUrl, setCoverUrl] = useState(project?.coverMediaId ? "Media ID present (UI TODO: resolve URL)" : "");
@@ -38,7 +44,7 @@ export function ProjectForm({ project, clients }: { project?: Project, clients: 
     }
 
     return (
-        <form action={action} className="space-y-8 max-w-2xl bg-white/5 p-8 rounded-xl border border-white/10">
+        <form action={handleSubmit} className="space-y-8 max-w-2xl bg-white/5 p-8 rounded-xl border border-white/10">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                     <Label className="text-white">Title</Label>

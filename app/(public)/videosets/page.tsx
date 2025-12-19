@@ -1,10 +1,11 @@
 import { getVideoSets, getFilterOptions } from "@/lib/repositories/videoset-repo";
+import { Suspense } from "react";
 import { VideoSetFilters } from "@/components/videosets/video-set-filters";
 import { VideoSetFeaturedRow } from "@/components/videosets/video-set-featured-row";
 import { VideoSetGrid } from "@/components/videosets/video-set-grid";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+
 
 export const metadata = {
     title: "Videosets | WEDONTSTOP Media",
@@ -78,12 +79,14 @@ export default async function VideosetsPage({
             </div>
 
             {/* B. Sticky Filter Bar */}
-            <VideoSetFilters
-                tags={filterOptions.tags}
-                cities={filterOptions.cities}
-                venues={filterOptions.venues}
-                years={years}
-            />
+            <Suspense fallback={<div className="h-20 w-full bg-neutral-900 border-b border-white/10" />}>
+                <VideoSetFilters
+                    tags={filterOptions.tags.map(t => ({ label: t.name, value: t.slug }))}
+                    cities={filterOptions.cities.map(c => ({ label: c, value: c }))}
+                    venues={filterOptions.venues.map(v => ({ label: v, value: v }))}
+                    years={years}
+                />
+            </Suspense>
 
             {/* C. Featured Section (Only on first page) */}
             {page === 1 && !search && !tagSlug && (

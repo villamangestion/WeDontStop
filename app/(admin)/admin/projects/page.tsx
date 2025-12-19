@@ -39,7 +39,10 @@ export default async function AdminProjectsPage() {
                                 <TableCell className="text-gray-400">{project.type}</TableCell>
                                 <TableCell className="text-gray-400">{project.year}</TableCell>
                                 <TableCell>
-                                    <form action={toggleProjectFeatured.bind(null, project.id, !project.featured)}>
+                                    <form action={async () => {
+                                        "use server";
+                                        await toggleProjectFeatured(project.id, !project.featured);
+                                    }}>
                                         <Button variant="ghost" size="sm" className={project.featured ? "text-green-400" : "text-gray-600"}>
                                             {project.featured ? <Eye size={16} /> : <EyeOff size={16} />}
                                         </Button>
@@ -50,7 +53,10 @@ export default async function AdminProjectsPage() {
                                         <Button variant="ghost" size="sm" asChild>
                                             <Link href={`/admin/projects/${project.id}`}><Edit size={16} /></Link>
                                         </Button>
-                                        <form action={deleteProject.bind(null, project.id)}>
+                                        <form action={async () => {
+                                            "use server";
+                                            await deleteProject(project.id);
+                                        }}>
                                             <Button variant="ghost" size="sm" className="text-red-400 hover:text-red-300 hover:bg-red-900/20">
                                                 <Trash size={16} />
                                             </Button>

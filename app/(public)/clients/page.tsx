@@ -1,8 +1,9 @@
 import { getClients, getClientStats } from "@/lib/repositories/client-repo";
 import { ClientsTabs } from "@/components/clients/clients-tabs";
+import { Suspense } from "react";
 import { ClientGrid } from "@/components/clients/client-grid";
 import { FeaturedClients } from "@/components/clients/featured-clients";
-import { cn } from "@/lib/utils";
+
 
 export const metadata = {
     title: "Clients | WEDONTSTOP Media",
@@ -89,7 +90,9 @@ export default async function ClientsPage({
             </div>
 
             <div className="container mx-auto px-4 py-12">
-                <ClientsTabs />
+                <Suspense fallback={<div className="h-20 w-full animate-pulse bg-white/5 rounded-full" />}>
+                    <ClientsTabs />
+                </Suspense>
 
                 {/* Featured Section */}
                 {(sections.featured && sections.featured.length > 0) && (

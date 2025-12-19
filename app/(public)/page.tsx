@@ -6,9 +6,13 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import type { Project, Client, Media } from "@prisma/client";
+
+// ... existing imports
+
 export default async function HomePage() {
-    let featuredProjects = [];
-    let clients = [];
+    let featuredProjects: (Project & { cover: Media | null; client: Client | null })[] = [];
+    let clients: Client[] = [];
 
     try {
         const { data } = await getProjects({ featured: true, limit: 6 });

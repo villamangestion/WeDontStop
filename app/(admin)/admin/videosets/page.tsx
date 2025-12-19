@@ -32,7 +32,10 @@ export default async function AdminVideoSetsPage() {
                                 <TableCell className="text-gray-400">{v.artistName}</TableCell>
                                 <TableCell className="text-gray-400">{v.eventName}</TableCell>
                                 <TableCell className="text-right">
-                                    <form action={deleteVideoSet.bind(null, v.id)}>
+                                    <form action={async () => {
+                                        "use server";
+                                        await deleteVideoSet(v.id);
+                                    }}>
                                         <Button variant="ghost" size="sm" className="text-red-400 hover:text-red-300 hover:bg-red-900/20">
                                             <Trash size={16} />
                                         </Button>

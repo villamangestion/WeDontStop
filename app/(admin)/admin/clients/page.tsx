@@ -44,7 +44,12 @@ export default async function AdminClientsPage() {
                                     <Button variant="ghost" size="sm" asChild className="text-blue-400 hover:text-blue-300 hover:bg-blue-900/20">
                                         <Link href={`/admin/clients/${c.id}`}><Edit size={16} /></Link>
                                     </Button>
-                                    <form action={deleteClient.bind(null, c.id)}>
+                                    <form
+                                        action={async () => {
+                                            "use server"
+                                            await deleteClient(c.id)
+                                        }}
+                                    >
                                         <Button variant="ghost" size="sm" className="text-red-400 hover:text-red-300 hover:bg-red-900/20">
                                             <Trash size={16} />
                                         </Button>

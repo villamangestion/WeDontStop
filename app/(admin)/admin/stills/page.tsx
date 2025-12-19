@@ -42,7 +42,12 @@ export default async function AdminStillsPage() {
                                 <TableCell className="text-gray-400">{s.title || "-"}</TableCell>
                                 <TableCell className="text-gray-400">{s.city ? `${s.city}` : "-"}</TableCell>
                                 <TableCell className="text-right">
-                                    <form action={deleteStill.bind(null, s.id)}>
+                                    <form
+                                        action={async () => {
+                                            "use server";
+                                            await deleteStill(s.id);
+                                        }}
+                                    >
                                         <Button variant="ghost" size="sm" className="text-red-400 hover:text-red-300 hover:bg-red-900/20">
                                             <Trash size={16} />
                                         </Button>

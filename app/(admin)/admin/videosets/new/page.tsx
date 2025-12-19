@@ -9,7 +9,12 @@ export default function NewVideoSetPage() {
     return (
         <div className="space-y-6 max-w-xl">
             <h1 className="text-2xl font-bold text-white">New Videoset</h1>
-            <form action={createVideoSet} className="space-y-6 bg-white/5 p-8 rounded-xl border border-white/10">
+            <form
+                action={async (formData: FormData) => {
+                    await createVideoSet(formData);
+                }}
+                className="space-y-6 bg-white/5 p-8 rounded-xl border border-white/10"
+            >
                 <div className="space-y-2">
                     <Label className="text-white">Title</Label>
                     <Input name="title" required className="bg-black/20 border-white/10 text-white" />
